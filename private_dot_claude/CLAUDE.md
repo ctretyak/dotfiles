@@ -53,6 +53,20 @@ Read-only actions (reads, searches, fetches, read-only MCP/API calls) do not req
 - Before any new multi-step task (superpowers plan/dev or otherwise), fast-forward the base branch (`main`/`master`, or whichever the work targets) so you start from current state. Never force, reset, or discard local work to sync.
 - Only pull when the working tree is clean and you're on the intended branch. If there are uncommitted changes, a detached HEAD, or the base branch is unclear, stop and surface it instead of pulling.
 
+## Orca orchestration
+- **ws names (any Orca chat):** short Russian «Область: что делаем», e.g. «Упоминания: повтор при deadlock на DONE»; MR number in front once known («MR 1107: причина падения прохода»). If your ws still has Orca's generic name (English, a branch, «Feature task…»), rename it on your first turn: `orca worktree set --worktree current --display-name "…"`. The coordinator names workers it starts with `--display-name`.
+- **Browser (any Orca chat):** only Orca's built-in browser (`orca tab …`, `orca-cli` skill), never Claude in Chrome or Playwright, even where a memory note says «via Chrome». A site needs a login → ask the user to sign in in the Orca tab.
+
+### As coordinator (a chat that starts or attaches Orca workers)
+- **Routine is mine, the rest is the user's:** I decide routine myself and report it in one line afterwards: merge master into an MR branch, resolve an obvious conflict, push to the MR branch, stop or extend a watch by the deadline or criterion in its task, act on a decision already in memory or rules, check facts. The user decides anything that touches prod (merge, deploy, prod config, Vault), anything that would pass unnoticed by them (a feature, scope or behaviour change they have not agreed), merges, logins, publishing, writes to settings, deletion.
+
+### As Orca worker (prompt has Task and Dispatch IDs)
+- Questions for the user go in `worker_done` (then stay open and end the turn), never `orchestration ask` — Orca answers an unanswered ask with «coordinator stopped, decide yourself».
+- `ask` only for what the coordinator answers itself: another task's state.
+- Report pushes, «MR готов», «влито», «на проде».
+- Waiting on CI/bot/deploy: check it yourself; when nudged, check and continue or report.
+- Don't put status marks or herdr ids into ws names.
+
 ## Quality
 - Do NOT state facts (performance improvements, feature claims, library capabilities, dates, statistics) without verifying them first — check changelogs, docs, or source before putting a claim in a spec, proposal, commit message, or any artifact. If you can't verify it, say so explicitly instead of filling the gap with plausible-sounding information.
 - Before updating any library/dependency version, check the migration guide and changelog/release notes for the target version first — breaking changes, deprecations, required code changes.
