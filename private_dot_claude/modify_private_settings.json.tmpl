@@ -40,6 +40,8 @@ set -euo pipefail
 managed=$(cat <<'JSON'
 {
   "env.CLAUDE_CODE_AUTO_COMPACT_WINDOW": "500000",
+  "env.DISABLE_TELEMETRY": "1",
+  "env.DISABLE_ERROR_REPORTING": "1",
   "attribution": {
     "commit": "",
     "pr": ""
