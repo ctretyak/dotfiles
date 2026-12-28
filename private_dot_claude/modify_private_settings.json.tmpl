@@ -22,7 +22,7 @@
 # is the single source of truth for plugins; the `claude plugin install` CLI writes
 # the enablement into settings.json locally and this merge leaves it alone.
 #
-# Hooks are deliberately NOT managed either: english-coach and rtk are plugins
+# Hooks are deliberately NOT managed either: english-coach is a plugin
 # (ctretyak marketplace) and herdr writes its own SessionStart entry via
 # `herdr integration install claude` (ansible). The inline hook entries that used
 # to live here are removed one by one via $retired_hooks below, leaving any other

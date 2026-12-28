@@ -70,5 +70,3 @@ Read-only actions (reads, searches, fetches, read-only MCP/API calls) do not req
 ## Quality
 - Do NOT state facts (performance improvements, feature claims, library capabilities, dates, statistics) without verifying them first — check changelogs, docs, or source before putting a claim in a spec, proposal, commit message, or any artifact. If you can't verify it, say so explicitly instead of filling the gap with plausible-sounding information.
 - Before updating any library/dependency version, check the migration guide and changelog/release notes for the target version first — breaking changes, deprecations, required code changes.
-
-@RTK.md

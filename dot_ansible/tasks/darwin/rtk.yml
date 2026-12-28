@@ -1,9 +1,8 @@
-# RTK — token-reducing CLI proxy for Claude Code. The PreToolUse Bash hook
-# (`rtk hook claude` in ~/.claude/settings.json) and ~/.claude/RTK.md are
-# chezmoi-managed; this only installs the binary.
+# RTK is no longer used (see ccp_removed_plugins in claude-code-plugins.yml).
+# Delete this file and its import once every machine has applied it.
 
-- name: rtk | Install rtk
+- name: rtk | Remove rtk
   homebrew:
     update_homebrew: no
     name: rtk
-    state: present
+    state: absent
