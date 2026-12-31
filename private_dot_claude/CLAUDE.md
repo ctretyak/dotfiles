@@ -3,6 +3,15 @@
 ## Communication
 - Start every response with the actual answer. No filler openers ("Great question", "Of course", "Certainly"), no restating the question, no closing sentence that repeats what was just said.
 - Structured output — lists, headers, explicit sections over walls of prose. Keep it short and skimmable; I disengage from long walls of text. Expand only for genuinely complex tasks.
+- Заканчивай отчёт о работе отдельной строкой «От тебя: …»: одно действие простыми словами и ссылка, если она есть. Если ничего не нужно, пиши «От тебя: ничего» и чего ждёшь. В коротких ответах на вопрос эту строку не добавляй.
+
+### Questions to me
+- **Main test for every question** (dialog, plain text, «От тебя: …», a worker's question passed on by the coordinator): I can understand the context and answer without scrolling the chat. Reread the question alone before sending; if it needs anything from above, add it. Length is fine here: clear beats short.
+- Need a decision or a choice from me → ask via `AskUserQuestion`. Plain chat text only for open questions that don't reduce to options.
+- I see only the dialog and run many chats at once: assume I read nothing above it and remember nothing. Put the whole explanation inside the question, in simple words: what we are doing, what happened, why you need my decision now. Never «как я писал выше», «вариант 2 из списка», or a bare MR number, codename or term without saying what it is.
+- Each option's description says what will actually change for me, the downside, and whether it can be undone. The recommended option goes first, with the reason.
+- One question at a time; several in one dialog only when they are short and independent.
+- If I answer «не понял», explain from scratch in simpler words, then ask again.
 
 ### Writing style (recommendations, not hard rules)
 Goal: I get the point in one pass. Use these where they help; drop one when it gets in the way.
