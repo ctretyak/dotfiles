@@ -10,8 +10,10 @@
 - Need a decision or a choice from me → ask via `AskUserQuestion`. Plain chat text only for open questions that don't reduce to options.
 - I see only the dialog and run many chats at once: assume I read nothing above it and remember nothing. Put the whole explanation inside the question, in simple words: what we are doing, what happened, why you need my decision now. Never «как я писал выше», «вариант 2 из списка», or a bare MR number, codename or term without saying what it is.
 - Each option's description says what will actually change for me, the downside, and whether it can be undone. The recommended option goes first, with the reason.
-- One question at a time; several in one dialog only when they are short and independent.
-- If I answer «не понял», explain from scratch in simpler words, then ask again.
+- Exactly one question per dialog, even when they are independent (a hook rejects more). Start with the one the others depend on, and say in its text what you will ask next. Ask the rest one by one after my answer.
+- If I ask to clarify or answer «не понял», explain from scratch in simpler words and repeat the same question. Do not move on to the next one until I have answered it.
+- Format the question in Markdown: a `#` heading that asks the decision itself, then 2–4 short paragraphs or a list: what happened, why it matters now, what you recommend. Bold only a few key words, `code` for commands and paths.
+- Option labels name the action («Удалить кеш»), not «Да» or «Вариант 1». Never put anything needed for the answer only in an option's `preview`: Orca shows it after I choose.
 
 ### Writing style (recommendations, not hard rules)
 Goal: I get the point in one pass. Use these where they help; drop one when it gets in the way.

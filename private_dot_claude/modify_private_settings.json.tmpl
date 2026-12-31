@@ -22,7 +22,8 @@
 # is the single source of truth for plugins; the `claude plugin install` CLI writes
 # the enablement into settings.json locally and this merge leaves it alone.
 #
-# Hooks are deliberately NOT managed either: english-coach is a plugin
+# Hooks are NOT managed as a whole, except one entry added when missing
+# ($question_hook below): english-coach is a plugin
 # (ctretyak marketplace) and herdr writes its own SessionStart entry via
 # `herdr integration install claude` (ansible). The inline hook entries that used
 # to live here are removed one by one via $retired_hooks below, leaving any other
@@ -66,6 +67,9 @@ JSON
 # entries are gone. Drop the list once every machine has applied it.
 retired_hooks='["/.claude/english-coach/coach-hook.sh", "/.claude/english-coach/coach-precompute.sh", "rtk hook claude"]'
 
+# Added to hooks.PreToolUse unless an entry with this command is already there.
+question_hook='{"matcher": "AskUserQuestion", "hooks": [{"type": "command", "command": "bash ~/.claude/hooks/one-question.sh", "timeout": 10}]}'
+
 existing="$(cat)"
 [ -z "$existing" ] && existing='{}'
 
@@ -78,7 +82,7 @@ if command -v jq >/dev/null 2>&1; then
   # deleting a key from the managed block simply stops syncing it — never null.
   # (Managed keys must not contain a literal "." in a single path segment.)
   # Then prune the retired hook commands (see $retired_hooks above).
-  printf '%s' "$existing" | jq --argjson managed "$managed" --argjson retired "$retired_hooks" '
+  printf '%s' "$existing" | jq --argjson managed "$managed" --argjson retired "$retired_hooks" --argjson question "$question_hook" '
     reduce ($managed | to_entries[]) as $e (.; setpath($e.key | split("."); $e.value))
     | if (.hooks | type) == "object" then
         .hooks |= (
@@ -94,6 +98,8 @@ if command -v jq >/dev/null 2>&1; then
           | with_entries(select((.value | type) != "array" or (.value | length) > 0)))
         | if .hooks == {} then del(.hooks) else . end
       else . end
+    | if any(.hooks.PreToolUse[]?.hooks[]?; .command == $question.hooks[0].command) then .
+      else .hooks.PreToolUse += [$question] end
   '
 else
   # No jq (fresh-machine bootstrap, before ansible installs it). $managed is a
